@@ -1258,7 +1258,7 @@ exception, rather than falling through to "not covered".
 verification -> no match; 45-min timeout near-miss -> not covered.
 
 **Caveats:** corpus is 10 cases and the eval set 21 hand-written queries, so
-the 0.55-0.62 gap is narrow and likely to shrink on a few hundred cases;
+the 0.57-0.63 gap is narrow and likely to shrink on a few hundred cases;
 re-run the eval whenever the corpus or model changes. I (Claude) wrote the
 eval queries, so they share my phrasing habits — Pratham should add some of
 his own. Missing `langgraph-checkpoint-sqlite` was installed into the venv
@@ -1277,7 +1277,7 @@ harder paraphrases, near-misses, no-match queries in the same domain as an
 existing case, and degenerate input. Paraphrase recall@1 fell 1.00 -> 0.89,
 positives kept at `MIN_SCORE=0.60` were 27/28, and no-match correctly empty
 was 10/15. The score distributions now overlap (lowest paraphrase 0.592,
-highest no-match 0.690), so last week's "narrow gap" is gone. The two
+highest no-match 0.690), so last week's "narrow gap" (0.571 to 0.625 on the 21-query set) is gone. The two
 paraphrases that failed are compound or indirect queries I wrote.
 `MIN_SCORE` was not changed. fastembed and numpy were in `requirements.txt`
 but not installed in the venv.
@@ -1320,13 +1320,13 @@ but not installed in the venv.
 
 **Decisions:**
 - Reused the `needs_escalation` status with a reason field rather than new
-  statuses (one status per caller behavior). Claude's call, not yet
-  confirmed by Pratham.
+  statuses (one status per caller behavior). Claude's call; confirmed by
+  Pratham on 6 Oct.
 - A scorer whose output never validates now escalates (`scoring_failed`)
   instead of forcing a score of 0. This reverses the Week 8 fail-safe: the
   forced 0 asked a human questions about a requirement we had failed to
-  read, and spent one of their re-ask rounds. Claude's call, not yet
-  confirmed by Pratham.
+  read, and spent one of their re-ask rounds. Claude's call; confirmed by
+  Pratham on 6 Oct.
 - Two retry kinds: truncated -> same prompt, doubled `max_tokens` (cap 8192);
   invalid output -> same prompt plus the errors.
 - Over-long `expected_result` is a soft rule (Pratham's call): one repair
@@ -1369,7 +1369,7 @@ whatever the last node needing a repair recorded.
 - A repair that is itself truncated at 4096 is possible; not seen.
 
 
-## Week 14 — Point the Phase 1 harness at the agent (6 Oct 2026) — DRAFT, Pratham to review
+## Week 14 — Housekeeping before the harness work (6 Oct 2026) — DRAFT, Pratham to review
 
 **Objective (proposed, not yet agreed):** score the agent's output with the
 `eval-harness` judge and metrics, using pass rates across repeated runs, not
@@ -1408,8 +1408,9 @@ Nothing of the harness work was started today.
 - **Number-grounding check: combine the options, but not today.** Order:
   hand-label about 20 specs (Pratham), build an LLM judge and measure it
   against them, then feed its verdict into `spec_warnings` as warning-only.
-  The judge decides, so the warning is rare enough to be read. Pratham
-  starts the labeling tomorrow.
+  The judge decides, so the warning is rare enough to be read. Labelling
+  was planned for the next day but has not been done; parked in
+  `BACKLOG.md`.
 
 **Open / carry forward:**
 - Week 14 objective and DONE WHEN need Pratham's agreement; first check
@@ -1417,7 +1418,9 @@ Nothing of the harness work was started today.
 - Pratham still needs to add his own retrieval queries (his wording, with
   the expected TC id or `null`) to `evals/retrieval_queries.json`; not yet
   received.
-- The pause/resume path is still untested live against `graph_state.db`.
+- ~~The pause/resume path is still untested live against `graph_state.db`.~~
+  Corrected on review: it was run live across three separate process
+  invocations on 25 Sep (Week 9 entry).
 
 ---
 
@@ -1569,8 +1572,10 @@ issues):**
 **Invented cases (3 runs each, example check):** `H1_example_outside_rule`
 3/3, `P_two_step_example_vs_rule` 2/3 (once `checked`), `H8_consistent_example`
 no false alarm 3/3. `H3_precedence_vs_example` found a conflict every run but
-named R1/R4 where the case expects R3/R4: either the case needs an
-`also_accept` or the check names the wrong rule. Undecided.
+named R1/R4 where the case then expected R3/R4. Resolved on review (1 Dec):
+the case file now expects R1/R4 as the primary pair (R4's example directly
+breaks R1) and lists R3/R4 under `also_accept`, so R1/R4 is correct. Not
+re-run since the case was changed.
 
 **What this shows:** passing the invented set overstated the check. On the
 benchmark set the whole-set approach cannot complete, and the example-only
@@ -1580,7 +1585,6 @@ approach is both unstable and structurally limited to a minority of issues.
 - Option (b): extract trigger/condition/outcome per requirement in small
   calls, then compare the structured rules. Addresses the size problem and the
   rule-versus-rule issues. Planned for next session.
-- Decide the `H3` expected pair.
 - The example detector is a regex on "example / e.g. / for instance"; an
   example written without those words is invisible to it.
 
@@ -1654,14 +1658,13 @@ requirements asked in all 3 runs and the 7 emitted in all 3.
 behind each original ask. The 18 requirements were chosen by outcome, so the
 percentages do not generalise. One labelled set, 9 ambiguous requirements.
 
-**Decision (proposed, Pratham to confirm):** report the result as it is, with
-the threshold miss stated plainly, and treat the 80% target as measuring a
-mismatch between the gate and the human labels as much as agent quality. The
-86 threshold is unchanged. Tightening the scope wording is parked in
-`BACKLOG.md`, not done.
+**Decision (confirmed by Pratham, 1 Dec 2026):** report the result as it is,
+with the threshold miss stated plainly, and treat the 80% target as measuring
+a mismatch between the gate and the human labels as much as agent quality.
+The 86 threshold is unchanged. Finding other ways to improve accuracy (the
+gate, scope wording) is parked in `BACKLOG.md`, not done.
 
 **Open:**
-- Confirm the decision above.
 - Raw rows and scores are in `private/harness_run/` (gitignored); only these
   aggregates belong in git.
 - The Week 14 DONE WHEN (a recorded pass rate, repeated across runs, with the
@@ -1686,7 +1689,8 @@ requirement, and two prompt-injection texts. 3 runs per case, `temperature=0`,
 (credit was about $2; the runner stops at a spend cap).
 
 **Labels.** Mine, frozen before any model run. An independent agent given only the
-texts agreed on 55 of 60 (the 5 disagreements, all my TRUE vs its FALSE at medium
+texts agreed on 55 of 60 (the other 3 of the 63 cases carry no scope label,
+`scope: null`, so were not graded; the 5 disagreements, all my TRUE vs its FALSE at medium
 confidence, are reported separately and excluded from rates). Caveat: it used the
 same definition as mine, so that shows the labels are reproducible, not that the
 definition is right.
@@ -1741,7 +1745,8 @@ covers the edges listed above and nothing more.
 
 **Open (Pratham's calls):**
 - Add the guard sentence to the production prompt as a new version (small, tested,
-  independent of the accuracy question)?
+  independent of the accuracy question)? *Resolved 22 Nov: added as
+  `testability_score_v2.txt`; see the entry below.*
 - Revisit the gate (tolerate one soft flag, or scope as warning-only) instead of
   more wording, measured on the harness set. Earlier counterfactual: tolerating
   one soft flag clears 16 of 33 runs.

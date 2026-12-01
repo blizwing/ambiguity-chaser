@@ -229,7 +229,8 @@ keys and API-key-looking strings; install steps are in its docstring.
   was considered and rejected: it trades a cheap error (a redundant spec)
   for the expensive one (a real requirement silently dropped as "already
   covered"). The corpus is 10 cases and every eval query was written by
-  Claude. Only the first tool call is handled (`tool_calls[0]`), and search
+  Claude (none by me, so they share one phrasing style; adding my own was
+  considered and skipped before shipping). Only the first tool call is handled (`tool_calls[0]`), and search
   results are folded into a prompt string rather than sent back as a
   `role: "tool"` message.
 - **The consistency check is not yet reliable on real input.** On its
