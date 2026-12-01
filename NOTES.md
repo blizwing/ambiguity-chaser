@@ -1229,7 +1229,7 @@ handled (`tool_calls[0]`). The tool-result `role: "tool"` round-trip was
 skipped — results are folded into a prompt string instead.
 
 
-## Week 12 — Embeddings + retrieval (3 Oct 2026) — DRAFT, Pratham to review
+## Week 12 — Embeddings + retrieval (3 Oct 2026)
 
 **Objective:** replace Week 11's keyword search with semantic search, and
 *measure* retrieval instead of trusting it.
@@ -1265,7 +1265,7 @@ his own. Missing `langgraph-checkpoint-sqlite` was installed into the venv
 (already in requirements.txt).
 
 
-## Week 13 — Schema-validated spec emission (5 Oct 2026) — DRAFT, Pratham to review
+## Week 13 — Schema-validated spec emission (5 Oct 2026)
 
 **Objective:** a spec only reaches the caller if it passes real validation,
 and a bad one is handled deliberately instead of silently. The roadmap has
@@ -1369,7 +1369,7 @@ whatever the last node needing a repair recorded.
 - A repair that is itself truncated at 4096 is possible; not seen.
 
 
-## Week 14 — Housekeeping before the harness work (6 Oct 2026) — DRAFT, Pratham to review
+## Week 14 — Housekeeping before the harness work (6 Oct 2026)
 
 **Objective (proposed, not yet agreed):** score the agent's output with the
 `eval-harness` judge and metrics, using pass rates across repeated runs, not
@@ -1424,7 +1424,7 @@ Nothing of the harness work was started today.
 
 ---
 
-## Aside — Stress run on a random requirement set (6 Oct 2026) — DRAFT, Pratham to review
+## Aside — Stress run on a random requirement set (6 Oct 2026)
 
 **What was run:** a set of eight requirements, all split out of one
 multi-behaviour feature spec, each passed through the graph on its own (one
@@ -1478,7 +1478,7 @@ warnings, and none paused to ask a question.
 
 ---
 
-## Aside — Set-level consistency check (6 Oct 2026) — DRAFT, Pratham to review
+## Aside — Set-level consistency check (6 Oct 2026)
 
 **Why:** the stress run above showed a per-requirement score cannot see a
 contradiction between requirements that are each clear alone. This is the
@@ -1526,7 +1526,7 @@ check did not catch a known contradiction; see the 7 Oct aside below and the
 
 ---
 
-## Aside — Labelled benchmark and example-versus-rules check (7 Oct 2026) — DRAFT, Pratham to review
+## Aside — Labelled benchmark and example-versus-rules check (7 Oct 2026)
 
 **What was built:**
 - `evals/labelled_benchmark.py`: scores a consistency check against a labelled
@@ -1591,7 +1591,7 @@ approach is both unstable and structurally limited to a minority of issues.
 
 ---
 
-## Week 14 — Point the Phase 1 harness at the agent (22 Oct 2026) — DRAFT, Pratham to review
+## Week 14 — Point the Phase 1 harness at the agent (22 Oct 2026)
 
 **Objective:** score the agent with the `eval-harness` judge and metrics, as
 pass rates across repeated runs. The 6 Oct entry only did housekeeping; this
@@ -1670,7 +1670,7 @@ gate, scope wording) is parked in `BACKLOG.md`, not done.
 - The Week 14 DONE WHEN (a recorded pass rate, repeated across runs, with the
   run committed) is met once this entry and the adapter are committed.
 
-## Aside — Scope-criterion probe: what wording does `has_ambiguous_scope` need? (23 Oct 2026) — DRAFT, Pratham to review
+## Aside — Scope-criterion probe: what wording does `has_ambiguous_scope` need? (23 Oct 2026)
 
 **Objective:** test, in isolation from the agent, whether a different wording of
 criterion 3 can fix the over-asking found on 22 Oct, and what the model needs to
@@ -1752,7 +1752,7 @@ covers the edges listed above and nothing more.
   one soft flag clears 16 of 33 runs.
 - A wording change is not recommended on this evidence: B is a candidate at best.
 
-## Aside — Testability prompt v2: untrusted-input guard (22 Nov 2026) — DRAFT, Pratham to review
+## Aside — Testability prompt v2: untrusted-input guard (22 Nov 2026)
 
 **Goal:** close the prompt-injection finding from the 23 Oct scope probe
 (H7): text inside a requirement can steer the scorer. Ship the one-sentence
