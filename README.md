@@ -116,7 +116,10 @@ score_testability <-------------------------+
   `conflict` or `not_checked`, and a failed call is never reported as
   `checked`. `check_examples()` is a narrower variant: one call per
   requirement that contains an example, checking the example's outcome
-  against the other requirements.
+  against the other requirements. **Not wired into the graph or its CLI:**
+  nothing calls either check automatically. A caller must run it and pass
+  the status and conflicts to `start_run`; only then does a conflict pause
+  the run.
 - **Per-branch cases** (`branches.py`) — one test case per status or
   clearance route, with unstated outcomes turned into questions. Built but
   **not wired into the graph**.

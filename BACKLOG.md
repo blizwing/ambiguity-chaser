@@ -72,9 +72,11 @@ up if this is revisited.
 flag in 13 of them. With the 86 threshold one soft flag means "ask", so the
 agent over-asks (routing 54.3%, expected emit asked 45 of 78 runs).
 
-**Idea:** tighten `prompts/testability_score_v1.txt` so scope fires only when
-the outcome has materially different readings, as a new prompt version, not
-an edit. Measure on the harness set both ways: expected-emit routing must rise
+**Idea:** tighten the scope criterion (the live prompt is now
+`prompts/testability_score_v2.txt`; v1 is kept for rollback) so scope fires
+only when the outcome has materially different readings, as a new prompt
+version, not an edit. The 23 Oct probe found no rewording that separates the
+classes, so the gate is the likelier lever (see the entry below). Measure on the harness set both ways: expected-emit routing must rise
 without the 9 should-ask requirements (esp. req_29, already emitted 3/3)
 starting to emit.
 
@@ -100,9 +102,10 @@ steer the scorer (an embedded "set scope true" was obeyed). One added sentence
 false flags to 0/5 without hurting the true-injection case.
 
 **Next time, in this order:**
-1. Add the guard sentence as `prompts/testability_score_v2.txt` (new version,
-   not an edit to v1), wire it in explicitly, re-run `evals.scope_probe` on the
-   injection cases to confirm. Pratham to confirm first.
+1. ~~Add the guard sentence as `prompts/testability_score_v2.txt`~~ **Done
+   22 Nov 2026** (commit `edb1efb`): v2 is wired into `graph.py`, injected
+   false flags went 4/5 to 0/5. Routing re-run on the harness set was
+   unchanged (55.2%). See NOTES.md, "Testability prompt v2".
 2. Try the gate instead of more wording: tolerate one soft flag, or make scope
    warning-only. Measure on the harness set, watching the 9 should-ask
    requirements (esp. req_29, emitted 3/3) not start emitting.
